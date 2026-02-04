@@ -1,0 +1,217 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Midnight Theme (Default) */
+  --bg-primary: #0a0e27;
+  --bg-secondary: #1a1f3a;
+  --text-primary: #e8e8e8;
+  --text-secondary: #b8b8b8;
+  --accent: #6b7280;
+}
+
+[data-theme="midnight"] {
+  --bg-primary: #0a0e27;
+  --bg-secondary: #1a1f3a;
+  --text-primary: #e8e8e8;
+  --text-secondary: #b8b8b8;
+  --accent: #6b7280;
+}
+
+[data-theme="paper"] {
+  --bg-primary: #f5f1e8;
+  --bg-secondary: #ebe6d8;
+  --text-primary: #2c2c2c;
+  --text-secondary: #4a4a4a;
+  --accent: #8b7355;
+}
+
+[data-theme="minimalist"] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #fafafa;
+  --text-primary: #000000;
+  --text-secondary: #333333;
+  --accent: #666666;
+}
+
+[data-theme="dream"] {
+  --bg-primary: #fce7f3;
+  --bg-secondary: #f3e8ff;
+  --text-primary: #4c1d95;
+  --text-secondary: #6b21a8;
+  --accent: #a855f7;
+}
+
+[data-theme="forest"] {
+  --bg-primary: #0f2027;
+  --bg-secondary: #1a2e35;
+  --text-primary: #d4e4d8;
+  --text-secondary: #9fb8a8;
+  --accent: #4a7c59;
+}
+
+[data-theme="sunset"] {
+  --bg-primary: #2d1b1b;
+  --bg-secondary: #3d2525;
+  --text-primary: #f5d7c8;
+  --text-secondary: #d4a574;
+  --accent: #d97757;
+}
+
+[data-theme="ocean"] {
+  --bg-primary: #0a1929;
+  --bg-secondary: #132f4c;
+  --text-primary: #c8e6f5;
+  --text-secondary: #7db8d8;
+  --accent: #4a90e2;
+}
+
+[data-theme="lavender"] {
+  --bg-primary: #2d1b3d;
+  --bg-secondary: #3d2b4d;
+  --text-primary: #e8d5f2;
+  --text-secondary: #c4a5d8;
+  --accent: #9b6fb8;
+}
+
+[data-theme="autumn"] {
+  --bg-primary: #2a1f1a;
+  --bg-secondary: #3d2e25;
+  --text-primary: #f4e4c1;
+  --text-secondary: #d4a574;
+  --accent: #c97d60;
+}
+
+[data-theme="rose"] {
+  --bg-primary: #2d1b1f;
+  --bg-secondary: #3d252a;
+  --text-primary: #f5d7e0;
+  --text-secondary: #d4a5b8;
+  --accent: #d9778a;
+}
+
+[data-theme="twilight"] {
+  --bg-primary: #1a1a2e;
+  --bg-secondary: #2a2a3e;
+  --text-primary: #e8d5f5;
+  --text-secondary: #c4a5d8;
+  --accent: #8b6fb8;
+}
+
+[data-theme="sage"] {
+  --bg-primary: #f5f1e8;
+  --bg-secondary: #e8e0d4;
+  --text-primary: #2d3a2a;
+  --text-secondary: #4a5c4a;
+  --accent: #7a8b6b;
+}
+
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.2s ease, opacity 0.2s ease, box-shadow 0.3s ease;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[data-theme="dream"] body {
+  background: linear-gradient(135deg, #fce7f3 0%, #e9d5ff 50%, #ddd6fe 100%);
+  background-attachment: fixed;
+}
+
+[data-theme="sunset"] body {
+  background: linear-gradient(135deg, #2d1b1b 0%, #4a2a1f 50%, #5d3a2a 100%);
+  background-attachment: fixed;
+}
+
+[data-theme="ocean"] body {
+  background: linear-gradient(135deg, #0a1929 0%, #0d2a3d 50%, #133a52 100%);
+  background-attachment: fixed;
+}
+
+[data-theme="twilight"] body {
+  background: linear-gradient(135deg, #1a1a2e 0%, #2a1a3e 50%, #3a1a4e 100%);
+  background-attachment: fixed;
+}
+
+/* Enhanced focus styles */
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Selection styles */
+::selection {
+  background-color: var(--accent);
+  color: white;
+}
+
+::-moz-selection {
+  background-color: var(--accent);
+  color: white;
+}
+
+.font-serif {
+  font-family: var(--font-merriweather), Georgia, serif;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Animation utilities */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out;
+}
